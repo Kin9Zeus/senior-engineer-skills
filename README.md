@@ -6,14 +6,15 @@
 
 **Turn Claude Code into a senior engineering organization.**
 
-Twenty skills that audit an existing codebase across fifteen domains, respond to security
-incidents, test systems with authorisation, or build a new one to the standard a
-due-diligence review, a penetration test and a data-protection regulator would all pass.
+Twenty-six skills that guide a new project phase by phase, audit an existing codebase across
+fifteen domains, respond to security incidents, test systems with authorisation, or build one
+to the standard a due-diligence review, a penetration test and a data-protection regulator
+would all pass.
 
 [![Claude Skill](https://img.shields.io/badge/Claude-Skill-8B5CF6?style=flat-square)](https://docs.anthropic.com/en/docs/agents-and-tools/agent-skills/overview)
-[![Skills](https://img.shields.io/badge/skills-20-ECFF0C?style=flat-square&labelColor=0A0B0D)](#the-skills)
-[![Commands](https://img.shields.io/badge/commands-14-ECFF0C?style=flat-square&labelColor=0A0B0D)](#slash-commands)
-[![Agents](https://img.shields.io/badge/agents-8-ECFF0C?style=flat-square&labelColor=0A0B0D)](#subagents)
+[![Skills](https://img.shields.io/badge/skills-26-ECFF0C?style=flat-square&labelColor=0A0B0D)](#the-skills)
+[![Commands](https://img.shields.io/badge/commands-20-ECFF0C?style=flat-square&labelColor=0A0B0D)](#slash-commands)
+[![Agents](https://img.shields.io/badge/agents-13-ECFF0C?style=flat-square&labelColor=0A0B0D)](#subagents)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
 **[English](README.md)** · **[Español](README.es.md)**
@@ -30,7 +31,7 @@ Most AI coding assistance produces code that works. This makes it produce code t
 **survives** — a security review, a real incident, a scaling event, a regulator's
 question, and the engineer who inherits it two years from now.
 
-It installs twenty specialist skills that Claude loads automatically when the work
+It installs twenty-six specialist skills that Claude loads automatically when the work
 calls for them, or that you invoke by name.
 
 ```
@@ -62,7 +63,7 @@ Every finding carries a location, a concrete consequence, a fix, and a way to
 > /plugin install senior-engineer-skills@senior-engineer-skills
 > ```
 >
-> Restart Claude Code, type `/snr-` — **fourteen commands appear**. Done.
+> Restart Claude Code, type `/snr-` — **twenty commands appear**. Done.
 
 Not using Claude Code, want it in a single project, or want to read what gets copied
 first? Pick your system:
@@ -188,8 +189,8 @@ instead — commit it so your whole team gets the suite.
 ### Verify it worked
 
 1. **Restart** your agent.
-2. Type `/snr-` — you should see **14 commands** (`/snr-audit`, `/snr-incident`,
-   `/snr-pentest`, …).
+2. Type `/snr-` — you should see **20 commands** (`/snr-start`, `/snr-audit`,
+   `/snr-incident`, `/snr-pentest`, …).
 3. Ask for something that should trigger a skill: *"review my project before we
    launch"* → `senior-engineer` and `project-audit` load.
 
@@ -234,6 +235,50 @@ address — without being asked.
 "run a security-hardening pass over the API"
 /snr-audit --deep
 ```
+
+---
+
+## Start a project the guided way
+
+New in 1.2.0. Tell it what you want to build and it walks you from idea to launch in
+**nine gated phases** — whether you have never built software or have shipped a hundred
+products.
+
+```
+/snr-start I want to build a booking app for small clinics
+```
+
+| # | Phase | You get |
+|---|---|---|
+| 0 | **Frame** | A five-line brief, the project type, your experience mode |
+| 1 | **Discover & define** | Problem statement, riskiest assumptions, MVP scope, non-functional requirements, success metrics → a PRD |
+| 2 | **Design the experience** | User flows, every screen state, design tokens, accessibility plan |
+| 3 | **Architect** | ADRs for stack and data, API contract, threat model |
+| 4 | **Foundation** | Repo, ruleset, CI, Dependabot, security baseline, a vertical slice **deployed to staging** |
+| 5 | **Build in slices** | Backend, frontend and tests per slice, each with a definition of done |
+| 6 | **Harden** | Security, privacy, accessibility, performance, **SEO and GEO** |
+| 7 | **Release** | Go/no-go, rehearsed rollback, runbook, support path |
+| 8 | **Operate & evolve** | Monitoring, incident process, maintenance calendar |
+
+**The coverage matrix is the point.** Thirty-three rows — product, UX/UI, frontend,
+backend, data, API, security, privacy, accessibility, performance, SEO, GEO, testing,
+observability, DevOps, git and GitHub, documentation, legal, release, operations,
+maintenance — and every phase gate requires each row to be **✅ done (with evidence)**,
+**➖ not applicable (with a reason you agree to)** or **⏳ deferred (with an owner and a
+date)**. Never ❓ unknown. That is how areas nobody mentioned get surfaced.
+
+**Beginner or expert.** *Guided* mode explains the why, one decision at a time, in plain
+words; *expert* mode gives the matrix and the gaps. The tone changes; the quality bar
+does not.
+
+| Command | Use it to |
+|---|---|
+| `/snr-start` | Begin (or resume) a project, phase by phase |
+| `/snr-phase` | See where the project really is and review the gate |
+| `/snr-gaps` | Sweep for what was **never considered**, ranked by risk |
+
+> **What it guarantees — and what it cannot.** Every area is *considered and recorded*.
+> It cannot guarantee software without bugs, and nobody honest can.
 
 ---
 
@@ -355,9 +400,33 @@ testing is refused without a scope file whose authorisation has not expired.
 <tr><td><b>ai-security</b></td>
 <td>Prompt injection, excessive agency, output handling, RAG isolation, MCP and skill supply chain, AI-provider key and spend protection.</td>
 <td>LLM features, agents, MCP servers</td></tr>
+
+<tr><td><b>project-lifecycle</b></td>
+<td>The gate layer: nine phases from idea to operations, a 33-row coverage matrix (done / N/A / deferred — never unknown), beginner and expert modes, project-type playbooks.</td>
+<td>"I want to start a project", "what am I missing?", "guíame por fases"</td></tr>
+
+<tr><td><b>product-discovery</b></td>
+<td>Problem statement, users and jobs to be done, riskiest assumptions, MVP scope, non-functional requirements, user stories, success metrics, a PRD.</td>
+<td>"I have an idea", "what should the MVP include?"</td></tr>
+
+<tr><td><b>ux-ui-design</b></td>
+<td>Information architecture, flows, wireframes, every screen state, design tokens and components, microcopy, usability heuristics, handoff specs.</td>
+<td>"design the UI", wireframes, design system</td></tr>
+
+<tr><td><b>frontend-engineering</b></td>
+<td>Rendering strategy, component and state architecture, data fetching, forms, error handling, client-side security, budgets, mobile and desktop delivery.</td>
+<td>Building the UI; React, Vue, mobile apps</td></tr>
+
+<tr><td><b>backend-engineering</b></td>
+<td>Layering, validation and authorisation, idempotency, transactions, jobs and queues, integrations (payments, email), webhooks, reliability, audit log.</td>
+<td>Implementing features; APIs, jobs, payments</td></tr>
+
+<tr><td><b>git-github-workflow</b></td>
+<td>Expert Git and GitHub: repo setup, rulesets, commits and PRs, Actions hardening, Dependabot, releases and SemVer, recovery, the pre-public gate.</td>
+<td>"set up my repo", "I pushed a secret", releases</td></tr>
 </table>
 
-Each skill is a focused `SKILL.md` plus reference files loaded on demand — **eighty-plus
+Each skill is a focused `SKILL.md` plus reference files loaded on demand — **a hundred-plus
 documents** of checklists, rubrics, patterns and templates, so Claude works from a
 standard rather than from recall.
 
@@ -381,14 +450,22 @@ standard rather than from recall.
 | `/snr-pentest <target> [--plan\|--retest]` | Authorised, scoped, non-destructive test — gated on a scope file |
 | `/snr-ai-security [scope]` | AI feature and agent review, prompt-injection attack suite |
 | `/snr-threatmodel [system]` | Thirty-minute STRIDE model with a control and a test per threat |
+| `/snr-start [idea\|continue]` | Start or resume a project, phase by phase, with a coverage matrix |
+| `/snr-phase [phase]` | Where the project really is; gate review with evidence for every matrix row |
+| `/snr-gaps [path\|url]` | Sweep for what was never considered, ranked by risk |
+| `/snr-discover [idea]` | Problem, users, MVP scope, requirements, metrics → a PRD |
+| `/snr-design [screen\|flow]` | UX/UI: flows, every screen state, design tokens, handoff specs — or review a screen |
+| `/snr-git [task]` | Set up, audit or repair git and GitHub; releases; the pre-public gate |
 
 ## Subagents
 
-Eight specialists for focused, parallel review. Read-only; they report and propose
+Thirteen specialists for focused, parallel review. Read-only; they report and propose
 rather than apply.
 
 `snr-security-auditor` · `snr-data-auditor` · `snr-web-auditor` · `snr-architect` ·
-`snr-incident-responder` · `snr-pentester` · `snr-cloud-auditor` · `snr-php-auditor`
+`snr-incident-responder` · `snr-pentester` · `snr-cloud-auditor` · `snr-php-auditor` ·
+`snr-project-guide` · `snr-gap-hunter` · `snr-ux-reviewer` · `snr-frontend-auditor` ·
+`snr-backend-auditor`
 
 ```
 "use the snr-security-auditor and snr-data-auditor agents on this repo in parallel"
@@ -408,6 +485,8 @@ Claude to confirm each one by reading the code.
 | `security-incident-response/scripts/rotation-inventory.{sh,ps1}` | Secret **names** the repo reads or defines (never values), grouped by sensitivity — the rotation worksheet |
 | `php-hardening/scripts/php-check.{sh,ps1}` | Every declared PHP version, the CLI build vs fixed releases, ini values, PHP-specific risky code |
 | `pentest-methodology/scripts/scope-guard.{sh,ps1}` | Refuses any host or IP outside a signed scope file, or after authorisation expires |
+| `project-lifecycle/scripts/coverage-scan.{sh,ps1}` | Which baseline artefacts exist (README, licence, CI, tests, lockfile, migrations, robots…), mapped to coverage-matrix rows |
+| `git-github-workflow/scripts/git-hygiene.{sh,ps1}` | Tracked secrets, large files, executable bits, merged branches, commit habits, Actions hygiene (unpinned actions, permissions) |
 
 ---
 
@@ -425,6 +504,20 @@ constraints in the database · indexes on every foreign key · query plans and N
 reversible migrations tested at production scale · transaction boundaries · tenancy
 enforced in the database · **backups that have actually been restored** · retention
 and erasure per table
+</details>
+
+<details>
+<summary><b>Product, design &amp; engineering (phases 1–5)</b></summary>
+
+A problem sentence and **non-functional requirements with numbers** · an MVP cut with an
+explicit **Won't (now)** list · acceptance criteria that include the failure path ·
+**every screen state** (empty, loading, error, offline, no-permission) · design tokens with
+computed contrast · server state kept out of global state · public pages readable without
+JavaScript · no secret in the client bundle · validation, object-level authorisation and
+idempotency in every backend slice · side effects after commit (outbox) · jobs with retries,
+dead-letter and alerts · timeouts on every dependency · **git hygiene**: history scanned
+before going public, rulesets, SHA-pinned Actions with least-privilege tokens, executable
+bits, SemVer tags with verified release notes
 </details>
 
 <details>
@@ -480,7 +573,9 @@ including `LocalBusiness`, `FAQPage` and `BreadcrumbList`** · **internal linkin
 no orphan pages** · **FAQ page** · **case studies with measured outcomes** ·
 **thank-you pages as real URLs** · **a stated, monitored response-time commitment** ·
 **a sticky mobile CTA that does not obscure content or focus** · about, pricing,
-status and security pages · WCAG 2.2 AA throughout
+status and security pages · WCAG 2.2 AA throughout · **GEO: a written decision on
+AI crawlers (search vs training), key text readable in raw HTML, answer-first content, one
+canonical facts page** — never cloaking or hidden instructions for AI
 </details>
 
 <details>
@@ -539,7 +634,7 @@ anything destructive.
 
 ## Examples
 
-> **[→ The cookbook](docs/en/cookbook.md)** — fourteen complete workflows, in the order
+> **[→ The cookbook](docs/en/cookbook.md)** — sixteen complete workflows, in the order
 > you would actually run them: inheriting a codebase, starting one properly,
 > diagnosing slowness, building the deletion pipeline, fixing search visibility,
 > gating a launch, and using it day to day without commands.
@@ -565,6 +660,16 @@ anything destructive.
     code, the endpoints, the grace period, the processor fan-out, the verification
     step, the audit trail, and the test that fails when a new table is added
     without a rule.
+
+"I've never built software but I want to launch a booking app"
+  → /snr-start in guided mode. A five-line brief, then discovery, UX, architecture, repo and
+    CI, slices, hardening and release — one decision at a time, each explained, with a
+    coverage matrix that makes sure nothing (legal pages, backups, empty states, SEO, rate
+    limits) is skipped.
+
+"what are we missing before launch?"
+  → /snr-gaps. Sweeps all 33 matrix rows and the hidden-requirements list for your project
+    type, ranks the gaps by risk, and names the skill that closes each.
 
 "Railway says our environment variables may be exposed"
   → /snr-incident. Class A. Names-only inventory, rotation in blast-radius order
@@ -600,11 +705,11 @@ commands and subagents are Claude Code features; the skills themselves are porta
 </details>
 
 <details>
-<summary><b>Twenty skills — does that fill up the context window?</b></summary>
+<summary><b>Twenty-six skills — does that fill up the context window?</b></summary>
 
 No. Only skill *descriptions* are loaded up front (a few hundred tokens total). A
 skill's body loads when it is triggered, and its reference files load only when that
-skill decides it needs them. This is why the suite is twenty focused skills rather
+skill decides it needs them. This is why the suite is twenty-six focused skills rather
 than one enormous document.
 </details>
 
@@ -627,6 +732,24 @@ host against that file before touching it. It proves findings with harmless mark
 never harvests real data, and never runs denial-of-service, malware, persistence or
 post-exploitation. Without a scope it will only review code you own or work in a local
 lab. See `pentest-methodology`.
+</details>
+
+<details>
+<summary><b>Does it guarantee my project has no gaps or bugs?</b></summary>
+
+No — and nothing honest can. It guarantees every area is **considered and recorded**: done
+with evidence, not applicable with a reason, or deferred with an owner and a date. That makes
+gaps visible and deliberate. Defects still happen; the tests, reviews, audits and gates exist
+to find them early.
+</details>
+
+<details>
+<summary><b>I'm new to development. Is this for me?</b></summary>
+
+Yes. Say so when `/snr-start` asks about your experience and it switches to *guided* mode: one
+decision at a time, plain words, the reason behind each expensive choice, a command to see it
+working, and a glossary that grows with your project. You are never given a weaker product —
+only more explanation of the same one.
 </details>
 
 <details>

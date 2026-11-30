@@ -50,7 +50,8 @@ $SkillNames = @(
     'testing-strategy', 'performance-engineering', 'accessibility-audit',
     'web-presence-audit', 'privacy-compliance', 'release-readiness', 'engineering-standards',
     'security-incident-response', 'php-hardening', 'pentest-methodology', 'cloud-security',
-    'ai-security'
+    'ai-security', 'project-lifecycle', 'product-discovery', 'ux-ui-design',
+    'frontend-engineering', 'backend-engineering', 'git-github-workflow'
 )
 
 function Ok([string]$m)   { Write-Host "  [ok] $m" -ForegroundColor Green }
@@ -60,7 +61,7 @@ function Dim([string]$m)  { Write-Host $m -ForegroundColor DarkGray }
 
 Write-Host ""
 Write-Host "  Devleck . Senior Engineer Skills" -ForegroundColor Yellow
-Dim "  20 skills . 14 commands . 8 agents"
+Dim "  26 skills . 20 commands . 13 agents"
 Write-Host ""
 
 # --- Resolve the target ------------------------------------------------------
@@ -188,6 +189,7 @@ Write-Host ""
 Write-Host "  Installed." -ForegroundColor Green
 Write-Host "  Restart your agent, then try:"
 Write-Host ""
+Write-Host "    /snr-start      " -ForegroundColor Yellow -NoNewline; Write-Host "start a new project, guided phase by phase"
 Write-Host "    /snr-audit      " -ForegroundColor Yellow -NoNewline; Write-Host "full audit of the current repository"
 Write-Host "    /snr-scorecard  " -ForegroundColor Yellow -NoNewline; Write-Host "fast 15-domain rating"
 Write-Host "    /snr-build      " -ForegroundColor Yellow -NoNewline; Write-Host "architect and scaffold something new"

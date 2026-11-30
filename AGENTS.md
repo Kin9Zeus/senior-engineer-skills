@@ -5,7 +5,7 @@ assistant, read this before changing anything here.
 
 ## What this is
 
-A skill suite for AI coding agents. Twenty skills, fourteen slash commands, eight
+A skill suite for AI coding agents. Twenty-six skills, twenty slash commands, thirteen
 subagents, and read-only helper scripts. **There is no application here** — no
 build, no runtime, no dependencies. The deliverable is prose that changes how an
 assistant behaves.
@@ -74,7 +74,7 @@ data"), not only the formal domain terms.
 
 **Keep `SKILL.md` to roughly 150–300 lines.** It loads in full when triggered.
 Depth belongs in `references/`, which loads only when that skill decides it needs
-it. This is why twenty skills cost almost no context.
+it. This is why twenty-six skills cost almost no context.
 
 **Lead with the order of work**, not a taxonomy. What first, and why that first?
 

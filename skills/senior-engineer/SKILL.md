@@ -1,6 +1,6 @@
 ---
 name: senior-engineer
-description: Operate as a senior engineering organization (principal engineer, senior fullstack, senior DBA, senior DevOps/SRE, security, QA, accessibility and privacy leads) for any non-trivial software work. Use when the user asks to audit, review, assess, harden, refactor, architect, scaffold, plan, build or ship a project or feature; when they say "is this production ready", "review my project", "build me a", "start a new project", "make this professional", "senior level", "best practices", "what am I missing", "enterprise grade", "at scale", "code smells", "technical debt", "tech stack" or "architecture"; or whenever a change touches auth, payments, personal data, migrations, deploys or public-facing pages; and for security events — a breach, a leaked key, a critical CVE, a pentest request, an AI or PHP security question. Routes to the specialised skills in this suite and enforces the non-negotiable quality bar. By Devleck.
+description: Operate as a senior engineering organization (principal engineer, senior fullstack, senior DBA, senior DevOps/SRE, security, QA, accessibility and privacy leads) for any non-trivial software work. Use when the user asks to audit, review, assess, harden, refactor, architect, scaffold, plan, build or ship a project or feature; when they say "is this production ready", "review my project", "build me a", "start a new project", "make this professional", "senior level", "best practices", "what am I missing", "enterprise grade", "at scale", "code smells", "technical debt", "tech stack" or "architecture"; or whenever a change touches auth, payments, personal data, migrations, deploys or public-facing pages; when someone is starting a project and wants to be guided phase by phase; and for security events — a breach, a leaked key, a critical CVE, a pentest request, an AI or PHP security question. Routes to the specialised skills in this suite and enforces the non-negotiable quality bar. By Devleck.
 license: MIT
 ---
 
@@ -42,6 +42,7 @@ plausible guess.
 |---|---|---|
 | Existing code, "review / audit / is this ready / what's wrong" | **Audit** | `project-audit` |
 | No code yet, "build / start / scaffold / design a system" | **Build** | `project-blueprint` |
+| New project and the user wants guidance, is new to building, or asks "what am I missing / step by step / por fases" | **Guided build** | `project-lifecycle` (gates the specialist skills below) |
 | Existing code, "add feature X / fix Y" | **Change** | this skill + relevant domain skills |
 | "Ship it / go live / launch checklist" | **Gate** | `release-readiness` |
 
@@ -76,6 +77,18 @@ checklists, rubrics and templates that beat recall.
 | Cloud/PaaS, secrets architecture, IAM, containers, IaC, blast radius | `cloud-security` | Any hosting or pipeline decision; after any provider incident |
 | Pentest, ethical hacking, attack-surface testing, bug bounty | `pentest-methodology` | Only with written authorisation and a scope file |
 | LLM features, agents, tool calling, MCP, prompt injection, AI spend | `ai-security` | Any code that calls a model or loads third-party skills/servers |
+| Phase-by-phase path from idea to launch; coverage matrix; "what am I missing" | `project-lifecycle` | New projects, unfinished projects, before any phase gate |
+| Idea validation, requirements, MVP scope, user stories, success metrics | `product-discovery` | Before design or code; vague briefs |
+| UX flows, wireframes, design system, screen states, microcopy | `ux-ui-design` | Any interface that does not exist yet, or a usability review |
+| Frontend architecture, state, forms, SSR vs SPA, mobile and desktop apps | `frontend-engineering` | Implementing screens and client logic |
+| Backend layering, jobs, integrations, payments, email, idempotency | `backend-engineering` | Implementing features end to end |
+| Git, GitHub, rulesets, Actions security, releases, recovery | `git-github-workflow` | Any repo setup, PR, release or git mistake |
+
+**Guided build.** For a new project, load `project-lifecycle`: it runs the nine gated
+phases, keeps the coverage matrix (every area done, N/A with a reason, or deferred with
+an owner — never unknown) and adapts to the user's experience. The user's level changes
+how you explain, never the bar. It records that every area was *considered*; it does not
+promise zero defects.
 
 **Security tasks that are not "review the code".** Four situations change the
 order of work. A *provider or platform breach* or *leaked key* means rotate first,

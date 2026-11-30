@@ -311,3 +311,38 @@ out** in one session. Prompts cannot fix that; the design must break one leg. It
 checks tool permissions and approval gates, output handling, tenant isolation in the
 vector store, provider-key scope and spend caps, and builds an attack-suite eval you
 run in CI.
+
+---
+
+## 15 · You want to build something and do not know where to start
+
+```
+/snr-start I want to build a booking app for small clinics
+```
+
+It asks three things first — what it is and for whom, what kind of software, and how
+experienced you are — then writes a five-line brief and a `docs/project/PHASES.md` with the
+33-row coverage matrix. From there it runs nine phases one at a time: **discovery** (problem,
+MVP, non-functional requirements, metrics → a PRD), **design** (flows, every screen state,
+tokens), **architecture** (ADRs, API contract, threat model), **foundation** (repo, ruleset,
+CI, a slice deployed to staging), **build in slices**, **hardening** (security, privacy,
+accessibility, performance, SEO and GEO), **release** and **operations**. Each gate requires
+every matrix row to be done with evidence, not applicable with a reason, or deferred with an
+owner and a date.
+
+New to building? Say so — it explains the why, one decision at a time, and keeps a glossary.
+Experienced? It gives you the matrix and the gaps and stays out of the way. Come back any
+time with `/snr-start continue`.
+
+## 16 · What are we missing before launch?
+
+```
+/snr-gaps
+```
+
+Run on any project at any stage. It checks the baseline (README, licence, CI, tests, lockfile,
+migrations, robots, health endpoint…), then sweeps every coverage-matrix row and the
+hidden-requirements list for your project type — transactional email deliverability, time
+zones, empty states, backups that were never restored, an AI-crawler policy, who gets paged —
+and ranks the **omissions** by risk with the skill that closes each. `/snr-phase` turns the
+result into a gate verdict; `/snr-git` does the same for repository and GitHub setup.

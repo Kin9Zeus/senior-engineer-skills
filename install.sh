@@ -35,7 +35,8 @@ SKILL_NAMES=(senior-engineer project-audit project-blueprint security-hardening
   testing-strategy performance-engineering accessibility-audit
   web-presence-audit privacy-compliance release-readiness engineering-standards
   security-incident-response php-hardening pentest-methodology cloud-security
-  ai-security)
+  ai-security project-lifecycle product-discovery ux-ui-design frontend-engineering
+  backend-engineering git-github-workflow)
 
 usage() { sed -n '2,22p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0; }
 
@@ -53,7 +54,7 @@ while [ $# -gt 0 ]; do
 done
 
 printf "\n${LIME}${BLD}  Devleck · Senior Engineer Skills${OFF}\n"
-printf "${DIM}  20 skills · 14 commands · 8 agents${OFF}\n\n"
+printf "${DIM}  26 skills · 20 commands · 13 agents${OFF}\n\n"
 
 # ── Resolve the target directory ─────────────────────────────────────────────
 detect_agent() {
@@ -158,6 +159,7 @@ cat <<EOF
 
   ${GRN}${BLD}Installed.${OFF}  Restart your agent, then try:
 
+    ${LIME}/snr-start${OFF}        start a new project, guided phase by phase
     ${LIME}/snr-audit${OFF}        full audit of the current repository
     ${LIME}/snr-scorecard${OFF}    fast 15-domain rating
     ${LIME}/snr-build${OFF}        architect and scaffold something new

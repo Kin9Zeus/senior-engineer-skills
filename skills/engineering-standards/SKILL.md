@@ -259,4 +259,5 @@ instead.
 
 - `references/conventions.md` — code style, naming, structure, comments
 - `references/git-and-review.md` — branching, commits, PR and review practice in depth
+- For expert Git and GitHub work (rulesets, Actions security, recovery, releases, repo setup) load `git-github-workflow`
 - `references/documentation.md` — what to write, what to generate, what to skip
