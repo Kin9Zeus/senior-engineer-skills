@@ -173,6 +173,17 @@ for (const f of ["README.md", "README.es.md", "LICENSE", "CONTRIBUTING.md",
   if (!existsSync(join(ROOT, f))) err(`${f}: missing`);
 }
 
+// Brand: the logo is the official file, embedded unchanged — never redrawn.
+const logoPath = join(ROOT, "assets", "devleck-logo.png");
+if (existsSync(logoPath)) {
+  const b64 = readFileSync(logoPath).toString("base64");
+  for (const f of ["assets/banner.svg", "assets/mark.svg"]) {
+    const p = join(ROOT, f);
+    if (existsSync(p) && !readFileSync(p, "utf8").includes(b64))
+      err(`${f}: does not embed assets/devleck-logo.png unchanged — the logo must never be redrawn`);
+  }
+}
+
 // The installer's skill list must match what actually ships
 const installer = existsSync(join(ROOT, "install.sh")) ? readFileSync(join(ROOT, "install.sh"), "utf8") : "";
 for (const name of skillNames) {

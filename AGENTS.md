@@ -23,7 +23,7 @@ skills/<name>/
   scripts/*.{sh,ps1}     read-only helpers, both platforms
 commands/snr-*.md        slash commands
 agents/snr-*.md          subagent definitions
-assets/                  banner.svg, mark.svg, devleck-logo.png
+assets/                  devleck-logo.png (THE official logo), banner.svg and mark.svg (containers that embed it)
 install.sh / install.ps1 installers with auto-detection and --dry-run
 ```
 
@@ -144,6 +144,15 @@ done until they agree with each other:
 
 `grep -rn "15 skills\|fifteen\|quince"` (with the old numbers) is a cheap way to
 find stragglers. Then run the validation commands above.
+
+## The logo is a file, not a drawing
+
+`assets/devleck-logo.png` is the official Devleck logo. `banner.svg` and `mark.svg` embed
+that exact file (base64) inside a vector container — background, glow, text. **Never redraw,
+trace, recolour, re-encode or "improve" the logo**; a hand-drawn imitation was shipped in
+1.0.0 and had to be replaced. To rebuild the SVGs after changing text or layout, embed the
+PNG bytes unchanged; the validator fails if the embedded bytes differ from the PNG.
+To use the logo anywhere new, reference or embed the original file.
 
 ## Do not
 

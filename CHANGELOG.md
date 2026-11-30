@@ -44,6 +44,14 @@ installed 1.1.0 or 1.1.1, update, and avoid running `php-check.sh` or
 `.codex/`, `.gemini/`, `.agents/`) for project evidence, and the PowerShell version no longer
 walks `node_modules`.
 
+### Brand
+
+- The logo in `banner.svg` and `mark.svg` is now the **official file**, `assets/devleck-logo.png`,
+  embedded unchanged. Version 1.0.0 shipped a hand-drawn vector imitation that only
+  approximated it. The validator now fails if the embedded bytes differ from the PNG, and
+  `AGENTS.md` states the rule: the logo is a file, never a drawing.
+- READMEs gain a navigation row and a "what's new" callout.
+
 ### Skills (+6 → 26)
 
 | Skill | Covers |
