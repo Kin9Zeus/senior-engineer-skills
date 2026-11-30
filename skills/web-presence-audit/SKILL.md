@@ -1,6 +1,6 @@
 ---
 name: web-presence-audit
-description: Audit and build the public surface of a website to professional standards — technical SEO (robots.txt, sitemap, canonicals, indexing, custom 404), on-page metadata (unique titles, meta descriptions, Open Graph and social share images, alt text), structured data including LocalBusiness and FAQ schema, internal linking architecture, and the trust and conversion surface (case studies, FAQ page, response-time commitment, thank-you pages, sticky mobile CTA, cookie notice, legal pages). Use when the user shares a website URL, or says "SEO", "meta tags", "robots.txt", "sitemap", "404 page", "not showing up in Google", "structured data", "schema markup", "Open Graph", "social preview", "alt text", "internal links", "landing page", "trust", "conversion", "case studies", "FAQ page" or "make my site professional"; and as a mandatory pass in any audit of a public-facing project. By Devleck.
+description: Audit and build the public surface of a website to professional standards — technical SEO (robots.txt, sitemap, canonicals, indexing, custom 404), generative-engine optimisation (GEO — being found and correctly cited by AI assistants and AI search, AI crawler policy), on-page metadata (unique titles, meta descriptions, Open Graph and social share images, alt text), structured data including LocalBusiness and FAQ schema, internal linking architecture, and the trust and conversion surface (case studies, FAQ page, response-time commitment, thank-you pages, sticky mobile CTA, cookie notice, legal pages). Use when the user shares a website URL, or says "SEO", "meta tags", "robots.txt", "sitemap", "404 page", "not showing up in Google", "structured data", "schema markup", "Open Graph", "social preview", "alt text", "internal links", "landing page", "trust", "conversion", "case studies", "FAQ page", "make my site professional", "GEO", "AI search", "ChatGPT cites my site", "get cited by AI", "llms.txt", "AI crawlers", "GPTBot", "ClaudeBot", "Perplexity", "AI Overviews" or "posicionamiento en IA"; and as a mandatory pass in any audit of a public-facing project. By Devleck.
 license: MIT
 ---
 
@@ -324,6 +324,32 @@ is persuasive; "world-class solutions" is noise.
 
 ---
 
+## Layer 5 — Citable (GEO: AI assistants and AI search)
+
+AI assistants and AI search features are now a discovery channel. This is mostly good
+SEO plus clear facts about who you are — **there is no secret tag or file**. Google's
+own documentation says no special markup or "AI text" files are needed to appear in its
+AI features; other operators document separate crawlers for **search/retrieval** and for
+**training**.
+
+1. **Two deliberate decisions, written down:** do you want to be *found and cited*
+   (allow the search-class crawlers), and do you allow *training* (allow/disallow the
+   training crawlers)? They are independent.
+2. **robots.txt matches both decisions** — check for an accidental global block
+   (`templates/robots.txt`); CDN/WAF bot protection can silently block crawlers.
+3. **Content readable in raw HTML** (`curl` the page); no login/paywall wall on pages
+   meant to be cited.
+4. **Answer-first, specific, dated, sourced content**; one canonical facts page;
+   consistent entity description and `sameAs` links; structured data that matches the
+   visible text.
+5. **Measure honestly:** verified crawler logs, referrals, and a monthly fixed set of
+   real customer questions across the assistants you care about.
+6. **Never** cloak, hide instructions for AI, or fake reviews.
+
+Crawler names and controls change quickly — `references/generative-search.md` is dated
+and links each operator's own documentation; re-read those before acting. `llms.txt` is an
+optional, unproven proposal, not a lever.
+
 ## Reporting
 
 Report per page, not per site — "meta descriptions are missing" is not
@@ -347,6 +373,7 @@ that includes the description is a completed task.
 - `references/onpage-and-content.md` — titles, descriptions, headings, images, internal linking
 - `references/structured-data.md` — JSON-LD templates for every common page type
 - `references/trust-and-conversion.md` — the trust surface, case studies, FAQ, CTA, forms
+- `references/generative-search.md` — GEO: AI crawlers (search vs training), what Google says, content and entity practice, measurement
 - `templates/robots.txt` · `templates/404-page.md` · `templates/faq-page.md` ·
   `templates/case-study.md` · `templates/thank-you-page.md`
 - `scripts/web-check.sh` / `scripts/web-check.ps1` — live surface check for any URL
