@@ -1,13 +1,13 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "senior-engineer-skills",
-  "description": "Devleck Senior Engineer Skills — a 20-skill senior engineering org for Claude Code: full-spectrum project audits, greenfield architecture, security hardening, authorised penetration testing, incident response and secret rotation, PHP, cloud and AI security, database engineering, API contracts, DevOps, observability, testing, performance, accessibility, SEO/trust surface, privacy compliance and release gates.",
+  "description": "Devleck Senior Engineer Skills — a 26-skill senior engineering org for Claude Code: guided phase-by-phase project delivery with a coverage matrix, full-spectrum project audits, greenfield architecture, product discovery, UX/UI, frontend and backend engineering, git and GitHub, SEO and GEO, security hardening, authorised penetration testing, incident response and secret rotation, PHP, cloud and AI security, database engineering, API contracts, DevOps, observability, testing, performance, accessibility, SEO/trust surface, privacy compliance and release gates.",
   "owner": {
     "name": "Devleck",
     "url": "https://github.com/Kin9Zeus/senior-engineer-skills"
   },
   "metadata": {
-    "version": "1.1.1"
+    "version": "1.2.0"
   },
   "plugins": [
     {
@@ -19,11 +19,11 @@
       },
       "homepage": "https://github.com/Kin9Zeus/senior-engineer-skills",
       "license": "MIT",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "source": "./",
       "category": "development",
       "keywords": [
-        "code-review", "audit", "security", "owasp", "pentest", "ethical-hacking", "incident-response", "php", "cloud-security", "ai-security", "secrets-rotation", "architecture", "devops",
+        "code-review", "audit", "security", "owasp", "pentest", "ethical-hacking", "incident-response", "php", "cloud-security", "ai-security", "secrets-rotation", "project-phases", "ux-design", "frontend", "backend", "git", "github", "geo", "architecture", "devops",
         "sre", "database", "api-design", "testing", "performance", "accessibility",
         "wcag", "seo", "gdpr", "privacy", "compliance", "release", "fullstack"
       ]

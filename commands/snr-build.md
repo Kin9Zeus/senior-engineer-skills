@@ -7,6 +7,10 @@ argument-hint: "[what you want to build]"
 
 Design and build: **$ARGUMENTS**
 
+**Want the full guided path** — discovery, UX/UI, git/GitHub, backend, frontend, hardening,
+release — with a coverage matrix and beginner or expert mode? Use `/snr-start` instead; it
+gates the steps below. This command is the focused architect-and-scaffold run.
+
 Load the `project-blueprint` skill and follow its phases. Load `senior-engineer`
 for the non-negotiable bar.
 

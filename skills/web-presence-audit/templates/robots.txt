@@ -53,25 +53,41 @@ Sitemap: https://example.com/sitemap.xml
 
 # ─── Optional: AI crawlers ───────────────────────────────────────────────────
 #
-# A deliberate decision, not a default. Blocking these removes your content from
-# training corpora AND, for some crawlers, from the assistant's ability to cite
-# you as a source — which is increasingly a traffic channel. Decide which of
-# those two you care about more, and document the decision.
+# Two INDEPENDENT decisions — write both down and review them twice a year:
+#   VISIBILITY  allow the search/retrieval crawlers if you want assistants to find
+#               and cite you.
+#   TRAINING    allow or disallow the training crawlers.
+# Operators document that these settings are independent of each other.
 #
-# Crawler names change; verify current user-agent strings against each
-# operator's published documentation before relying on this list.
+# Names below are the user-agent tokens published by each operator as of
+# 2026-11-30. They change — verify against each operator's current documentation
+# (see skills/web-presence-audit/references/generative-search.md) before relying
+# on this list. robots.txt is voluntary and public: it is not security, and some
+# user-initiated fetchers (ChatGPT-User, Perplexity-User) may not honour it.
+#
+# Example policy: be citable in AI search, opt out of model training.
+#
+# User-agent: OAI-SearchBot
+# Allow: /
+#
+# User-agent: Claude-SearchBot
+# Allow: /
+#
+# User-agent: PerplexityBot
+# Allow: /
 #
 # User-agent: GPTBot
 # Disallow: /
 #
-# User-agent: CCBot
+# User-agent: ClaudeBot
 # Disallow: /
 #
 # User-agent: Google-Extended
 # Disallow: /
 #
-# User-agent: anthropic-ai
-# Disallow: /
+# NOTE: Google-Extended does NOT affect inclusion in Google Search or AI Overviews;
+# those follow Googlebot rules. Do not block Googlebot unless you intend to leave
+# Google Search.
 
 
 # ─── Staging and preview environments ────────────────────────────────────────

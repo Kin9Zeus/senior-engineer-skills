@@ -10,6 +10,12 @@ Anything retrofitted costs five to fifty times what it costs to build in. The
 order below is not stylistic — it is ordered by the cost of getting it wrong
 later.
 
+> **Guided, gated version.** This skill is the technical build order. When the user
+> wants to be guided phase by phase — or is new to building software — load
+> `project-lifecycle`: it gates these steps (its phases 3–4), adds discovery, UX/UI,
+> backend/frontend, git/GitHub and hardening phases, and keeps a coverage matrix so no
+> area is skipped. There is one phase list; do not maintain a second.
+
 **Never start typing code from a one-line brief.** Ten minutes of Phase 1 saves
 weeks. But do not interrogate either: ask the questions whose answers change the
 architecture, assume sensible defaults for the rest, and state the assumptions.

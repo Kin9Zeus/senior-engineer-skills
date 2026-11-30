@@ -323,3 +323,39 @@ enviar cosas fuera** en una misma sesión. Los prompts no lo arreglan; el diseñ
 romper una pata. También revisa permisos de herramientas y aprobaciones, manejo de
 salidas, aislamiento de inquilinos en el almacén vectorial, alcance y topes de gasto de
 las claves del proveedor, y arma una batería de ataques que ejecutas en CI.
+
+---
+
+## 15 · Quieres construir algo y no sabes por dónde empezar
+
+```
+/snr-start Quiero construir una app de reservas para clínicas pequeñas
+```
+
+Primero pregunta tres cosas — qué es y para quién, qué tipo de software y cuánta experiencia
+tienes — y luego escribe un brief de cinco líneas y un `docs/project/PHASES.md` con la matriz
+de cobertura de 33 filas. Desde ahí ejecuta nueve fases, una a una: **descubrimiento**
+(problema, MVP, requisitos no funcionales, métricas → un PRD), **diseño** (flujos, todos los
+estados de pantalla, tokens), **arquitectura** (ADR, contrato de API, modelo de amenazas),
+**cimientos** (repo, ruleset, CI, un corte desplegado a staging), **construir por cortes**,
+**endurecimiento** (seguridad, privacidad, accesibilidad, rendimiento, SEO y GEO),
+**lanzamiento** y **operación**. Cada puerta exige que cada fila de la matriz esté hecha con
+evidencia, no aplique con una razón, o esté aplazada con responsable y fecha.
+
+¿Eres nuevo construyendo? Dilo — explica el porqué, una decisión cada vez, y mantiene un
+glosario. ¿Tienes experiencia? Te da la matriz y los huecos y se aparta. Vuelve cuando quieras
+con `/snr-start continuar`.
+
+## 16 · ¿Qué nos falta antes de lanzar?
+
+```
+/snr-gaps
+```
+
+Ejecútalo en cualquier proyecto y en cualquier etapa. Comprueba la base (README, licencia, CI,
+tests, lockfile, migraciones, robots, endpoint de salud…), y luego barre cada fila de la matriz
+de cobertura y la lista de requisitos ocultos de tu tipo de proyecto — entregabilidad del
+correo transaccional, zonas horarias, estados vacíos, copias de seguridad que nunca se
+restauraron, una política para rastreadores de IA, a quién se avisa de madrugada — y ordena las
+**omisiones** por riesgo con la skill que cierra cada una. `/snr-phase` convierte el resultado
+en un veredicto de puerta; `/snr-git` hace lo mismo con la configuración del repo y de GitHub.

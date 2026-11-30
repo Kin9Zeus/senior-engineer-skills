@@ -1,5 +1,5 @@
 ---
-description: Audit the public web surface — SEO, metadata, structured data, 404, robots, internal links, accessibility and the trust/conversion layer.
+description: Audit the public web surface — SEO, GEO (AI search visibility), metadata, structured data, 404, robots, internal links, accessibility and the trust/conversion layer.
 argument-hint: "[URL or path]"
 ---
 
@@ -22,7 +22,7 @@ skills/web-presence-audit/scripts/web-check.sh <url>
 requests, no crawling. It covers the crawlable, legible, structured and trust
 layers automatically. Then confirm by hand and go deeper.
 
-## The four layers
+## The five layers
 
 ```
 1 CRAWLABLE   robots.txt · sitemap · REAL 404 status · canonicals · HTTPS
@@ -34,6 +34,19 @@ layers automatically. Then confirm by hand and go deeper.
 4 TRUSTED     custom 404 · FAQ page · case studies · thank-you page ·
               response-time commitment · sticky mobile CTA · internal links ·
               about/team · pricing · privacy · terms · cookies · deletion path
+5 CITABLE     GEO — AI crawler policy (search vs training decided and written
+              down) · key text present in raw HTML · answer-first content ·
+              canonical facts page · consistent entity facts + sameAs · no
+              cloaking or hidden instructions for AI
+```
+
+For layer 5 load `references/generative-search.md` (dated; links each operator's
+own crawler documentation — re-read before asserting a crawler name or behaviour)
+and check, on a site you own:
+
+```bash
+curl -sS https://site.com/robots.txt | grep -iE 'GPTBot|OAI-SearchBot|ClaudeBot|Claude-SearchBot|PerplexityBot|Google-Extended|Disallow:\s*/\s*$'
+curl -sS https://site.com/key-page | grep -ci 'a sentence that must be citable'   # 0 = not in raw HTML
 ```
 
 ## The two failures that silently destroy traffic

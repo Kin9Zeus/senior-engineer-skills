@@ -32,6 +32,7 @@ ylw() { printf '\033[33m%s\033[0m\n' "$*"; }
 grn() { printf '\033[32m%s\033[0m\n' "$*"; }
 sec() { printf '\n\033[1m%s\033[0m\n\033[2m%s\033[0m\n' "$1" "────────────────────────────────────────────"; }
 hit() { FINDINGS=$((FINDINGS+1)); }
+san() { LC_ALL=C tr -d '\000-\010\013-\037\177'; }   # strip terminal control characters from untrusted text
 EXCL=(--exclude-dir=node_modules --exclude-dir=.git --exclude-dir=vendor --exclude-dir=storage --exclude-dir=cache --exclude-dir=dist --exclude-dir=build)
 
 # assess <major.minor.patch> -> prints verdict, returns 1 when action needed
@@ -57,17 +58,26 @@ printf '\033[1m Devleck · PHP Inventory & Risk Scan \033[0m\n %s\n' "$(pwd)"
 # ── 1. Declared versions ──────────────────────────────────────────────────────
 sec "1 · DECLARED PHP VERSIONS (what the repo says — not necessarily what runs)"
 FOUND=0
-[ -f composer.json ] && { grep -E '"php"\s*:' composer.json | sed 's/^/  composer.json: /'; FOUND=1; }
-for f in .php-version .tool-versions runtime.txt; do [ -f "$f" ] && { grep -iE 'php' "$f" | sed "s|^|  $f: |"; FOUND=1; }; done
-DK=$(find . -maxdepth 4 \( -name 'Dockerfile*' -o -name 'docker-compose*.y*ml' -o -name '*.dockerfile' \) -not -path './node_modules/*' -not -path './vendor/*' 2>/dev/null)
-for f in $DK; do
-  grep -iE '^\s*(FROM|image:).*php|serversideup|wordpress|laravel' "$f" 2>/dev/null | sed "s|^|  $f: |" | head -4 && FOUND=1
+HAS_APACHE_IMG=0
+[ -f composer.json ] && { grep -E '"php"[[:space:]]*:' composer.json | sed 's/^/  composer.json: /'; FOUND=1; }
+# File names are untrusted input (this script is run on repositories you did not write):
+# never interpolate them into sed/sh code — print with printf and strip control characters.
+for f in .php-version .tool-versions runtime.txt; do
+  if [ -f "$f" ]; then grep -iE 'php' "$f" | while IFS= read -r l; do printf '  %s: %s\n' "$f" "$l"; done | san; FOUND=1; fi
 done
+while IFS= read -r -d '' f; do
+  out="$(grep -iE '^[[:space:]]*(FROM|image:).*php|serversideup|wordpress|laravel' -- "$f" 2>/dev/null | head -4)"
+  if [ -n "$out" ]; then
+    printf '%s\n' "$out" | while IFS= read -r l; do printf '  %s: %s\n' "$f" "$l"; done | san
+    FOUND=1
+  fi
+  grep -qiE 'FROM[[:space:]]+php:[0-9.]+-apache' -- "$f" 2>/dev/null && HAS_APACHE_IMG=1
+done < <(find . -maxdepth 4 \( -name node_modules -o -name vendor \) -prune -o \( -name 'Dockerfile*' -o -name 'docker-compose*.y*ml' -o -name '*.dockerfile' \) -print0 2>/dev/null)
 grep -rEn 'php-version|setup-php|php_version|phpVersion|NIXPACKS_PHP|PHP_VERSION' .github railway.json railway.toml nixpacks.toml .gitlab-ci.yml 2>/dev/null | cut -c1-140 | sed 's/^/  /' | head -8
 [ "$FOUND" -eq 0 ] && ylw "no PHP version declarations found (not a PHP project, or declared elsewhere)"
 ylw "Floating tags (php:8.3-apache) hide the real build — resolve the digest you deploy."
 # Floating tag / mod_php
-if [ -n "$DK" ] && grep -qiE 'FROM[[:space:]]+php:[0-9.]+-apache' $DK 2>/dev/null; then
+if [ "$HAS_APACHE_IMG" -eq 1 ]; then
   ylw "!  *-apache images run mod_php — the SAPI reported at highest risk. Prefer php-fpm + nginx."; hit
 fi
 grep -rqiE 'LoadModule[[:space:]]+php|php_admin_value|php_value' . "${EXCL[@]}" --include='*.conf' --include='.htaccess' 2>/dev/null \
@@ -95,7 +105,7 @@ sec "3 · PHP RISK PATTERNS  (review each — many are legitimate)"
 pscan() { # <label> <regex> [severity]
   local out
   out=$(grep -rEn "$2" . "${EXCL[@]}" --include='*.php' --include='*.phtml' --include='*.inc' 2>/dev/null | head -5)
-  [ -n "$out" ] && { ylw "!  $1"; echo "$out" | cut -c1-160 | sed 's/^/     /'; }
+  [ -n "$out" ] && { ylw "!  $1"; echo "$out" | cut -c1-160 | san | sed 's/^/     /'; }
 }
 pscan "unserialize() — deserialization of possibly untrusted data" 'unserialize[[:space:]]*\('
 pscan "include/require with a variable path"                       '(include|require)(_once)?[[:space:]]*\(?[[:space:]]*\$'

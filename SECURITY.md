@@ -11,7 +11,8 @@ scripts**. It has no runtime, no server, no dependencies and no data. The
 realistic security surface is:
 
 1. **The scripts.** `recon.sh`, `secret-scan.sh`, `web-check.sh`,
-   `rotation-inventory.sh`, `php-check.sh` and `scope-guard.sh` (and their
+   `rotation-inventory.sh`, `php-check.sh`, `scope-guard.sh`,
+   `coverage-scan.sh` and `git-hygiene.sh` (and their
    PowerShell equivalents) run on a contributor's machine and read their files.
    `rotation-inventory` must never print a secret value, and `scope-guard` must
    never approve a target outside its scope file or after its expiry date — a flaw
@@ -88,7 +89,8 @@ lectura**. No tiene runtime, servidor, dependencias ni datos. La superficie real
 es:
 
 1. **Los scripts.** `recon.sh`, `secret-scan.sh`, `web-check.sh`,
-   `rotation-inventory.sh`, `php-check.sh` y `scope-guard.sh` (y sus
+   `rotation-inventory.sh`, `php-check.sh`, `scope-guard.sh`,
+   `coverage-scan.sh` y `git-hygiene.sh` (y sus
    equivalentes en PowerShell) se ejecutan en la máquina de quien los usa y leen
    sus archivos. Una inyección de comandos o un *path traversal* en ellos sería
    una vulnerabilidad real. `rotation-inventory` nunca debe imprimir el valor de

@@ -5,7 +5,7 @@ assistant, read this before changing anything here.
 
 ## What this is
 
-A skill suite for AI coding agents. Twenty skills, fourteen slash commands, eight
+A skill suite for AI coding agents. Twenty-six skills, twenty slash commands, thirteen
 subagents, and read-only helper scripts. **There is no application here** — no
 build, no runtime, no dependencies. The deliverable is prose that changes how an
 assistant behaves.
@@ -23,7 +23,7 @@ skills/<name>/
   scripts/*.{sh,ps1}     read-only helpers, both platforms
 commands/snr-*.md        slash commands
 agents/snr-*.md          subagent definitions
-assets/                  banner.svg, mark.svg, devleck-logo.png
+assets/                  devleck-logo.png (THE official logo), banner.svg and mark.svg (containers that embed it)
 install.sh / install.ps1 installers with auto-detection and --dry-run
 ```
 
@@ -74,7 +74,7 @@ data"), not only the formal domain terms.
 
 **Keep `SKILL.md` to roughly 150–300 lines.** It loads in full when triggered.
 Depth belongs in `references/`, which loads only when that skill decides it needs
-it. This is why twenty skills cost almost no context.
+it. This is why twenty-six skills cost almost no context.
 
 **Lead with the order of work**, not a taxonomy. What first, and why that first?
 
@@ -88,6 +88,12 @@ the most valuable paragraph in a skill.
 - Both `.sh` (POSIX, clean under `bash -n`) and `.ps1` (PowerShell 5.1+, clean
   under the language parser).
 - No dependencies beyond `curl`, `grep`, `git` and the shell.
+- **File names are untrusted input.** The scripts run on repositories you did not write. Never
+  interpolate a file name (or any repository content) into `sh -c`, `eval`, `xargs ... sh -c`
+  or a `sed`/`awk` program: pass it as data (`printf`, `awk -v`, `-- "$f"`), read lists with
+  `IFS= read -r` or NUL delimiters, and strip control characters before printing. The CI step
+  "Scripts treat file names as data" enforces this. Use POSIX classes (`[[:space:]]`), not `\s`,
+  so the scripts work with BSD `grep` on macOS.
 - **Mark every new `.sh` executable in git** — Git on Windows does not do it, and
   CI fails the build: `git update-index --add --chmod=+x <path>.sh` before
   committing, then check with `git ls-files -s '*.sh'` (all must be `100755`).
@@ -138,6 +144,15 @@ done until they agree with each other:
 
 `grep -rn "15 skills\|fifteen\|quince"` (with the old numbers) is a cheap way to
 find stragglers. Then run the validation commands above.
+
+## The logo is a file, not a drawing
+
+`assets/devleck-logo.png` is the official Devleck logo. `banner.svg` and `mark.svg` embed
+that exact file (base64) inside a vector container — background, glow, text. **Never redraw,
+trace, recolour, re-encode or "improve" the logo**; a hand-drawn imitation was shipped in
+1.0.0 and had to be replaced. To rebuild the SVGs after changing text or layout, embed the
+PNG bytes unchanged; the validator fails if the embedded bytes differ from the PNG.
+To use the logo anywhere new, reference or embed the original file.
 
 ## Do not
 
