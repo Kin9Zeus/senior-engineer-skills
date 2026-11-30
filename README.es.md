@@ -19,11 +19,20 @@ de una autoridad de protección de datos.
 
 **[English](README.md)** · **[Español](README.es.md)**
 
+**[Instalación](#instalación)** · **[Proyectos guiados](#empieza-un-proyecto-con-guía)** · **[Seguridad y hacking](#respuesta-a-incidentes-y-hacking-ético)** · **[Skills](#las-skills)** · **[Comandos](#comandos)** · **[Recetario](docs/es/recetario.md)**
+
 <sub>Creado por **[Devleck](https://github.com/Kin9Zeus)** — Aleck Martinez, Founder &amp; CEO</sub>
 
 </div>
 
 ---
+
+> [!NOTE]
+> **Novedad de la 1.2.0 — proyectos guiados.** `/snr-start` acompaña a cualquiera, principiante o
+> experto, de la idea al lanzamiento en nueve fases con puertas de control y una matriz de cobertura
+> de 33 filas para que nada se omita en silencio — más skills de descubrimiento de producto, UX/UI,
+> frontend, backend, git/GitHub y GEO (búsqueda con IA).
+> [Ver cómo funciona →](#empieza-un-proyecto-con-guía)
 
 ## Qué es esto
 

@@ -19,11 +19,19 @@ would all pass.
 
 **[English](README.md)** · **[Español](README.es.md)**
 
+**[Install](#install)** · **[Guided projects](#start-a-project-the-guided-way)** · **[Security &amp; hacking](#security-response--ethical-hacking)** · **[Skills](#the-skills)** · **[Commands](#slash-commands)** · **[Cookbook](docs/en/cookbook.md)**
+
 <sub>Built by **[Devleck](https://github.com/Kin9Zeus)** — Aleck Martinez, Founder &amp; CEO</sub>
 
 </div>
 
 ---
+
+> [!NOTE]
+> **New in 1.2.0 — guided projects.** `/snr-start` walks anyone, beginner or expert, from idea to
+> launch in nine gated phases with a 33-row coverage matrix so nothing is silently skipped — plus
+> product discovery, UX/UI, frontend, backend, git/GitHub and GEO (AI-search) skills.
+> [See how it works →](#start-a-project-the-guided-way)
 
 ## What this is
 
