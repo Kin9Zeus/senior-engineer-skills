@@ -83,6 +83,32 @@ jobs:
           fi
           echo "ok — all shell scripts use LF"
 
+      - name: Scripts treat file names as data (no injection)
+        run: |
+          # The scripts are run on repositories their user did not write. A file name must never
+          # become shell or sed code: run them against hostile names and assert nothing was created.
+          set -e
+          scripts="$GITHUB_WORKSPACE/skills"
+          d=$(mktemp -d); cd "$d"
+          git init -q -b main
+          git config user.name ci; git config user.email ci@example.invalid
+          : > '$(touch PWNED)x'
+          printf 'FROM php:8.3-apache\n' > 'Dockerfile|w pwn_php'
+          printf 'DB_PASSWORD=x\n' > 'a|w pwn_rot.env'
+          git add -A; git commit -qm init
+          for s in security-incident-response/scripts/rotation-inventory.sh \
+                   php-hardening/scripts/php-check.sh \
+                   git-github-workflow/scripts/git-hygiene.sh \
+                   project-lifecycle/scripts/coverage-scan.sh; do
+            bash "$scripts/$s" . >/dev/null 2>&1 || true
+          done
+          n=$(find . -maxdepth 1 -mindepth 1 -not -name .git | wc -l | tr -d ' ')
+          if [ "$n" -ne 3 ]; then
+            echo "A script created or wrote a file from a hostile file name:"; ls -la
+            exit 1
+          fi
+          echo "ok — hostile file names stayed data"
+
   powershell:
     name: PowerShell scripts parse
     runs-on: ubuntu-latest

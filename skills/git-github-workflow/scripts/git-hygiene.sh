@@ -26,6 +26,7 @@ red() { printf '\033[31m%s\033[0m\n' "$*"; }
 ylw() { printf '\033[33m%s\033[0m\n' "$*"; }
 grn() { printf '\033[32m%s\033[0m\n' "$*"; }
 dim() { printf '\033[2m%s\033[0m\n' "$*"; }
+san() { LC_ALL=C tr -d '\000-\010\013-\037\177'; }   # strip terminal control characters from untrusted text
 sec() { printf '\n\033[1m%s\033[0m\n\033[2m%s\033[0m\n' "$1" "────────────────────────────────────────────"; }
 hi()  { HIGH=$((HIGH+1)); red "P1 · $*"; }
 
@@ -55,28 +56,30 @@ case "$DEFAULT" in main|master) : ;; *) dim "  default branch is '$DEFAULT' (mai
 
 sec "2 · SECRET-SHAPED FILES"
 TS="$(git ls-files | grep -E '(^|/)(\.env($|\.)|.*\.pem$|.*\.key$|.*\.p12$|.*\.pfx$|id_rsa|id_ed25519|.*service-account.*\.json)' | grep -viE 'example|sample|template' | head -5)"
-if [ -n "$TS" ]; then hi "secret-shaped files are TRACKED (rotate first, then clean history):"; echo "$TS" | sed 's/^/     /'; else grn "ok · none tracked"; fi
+if [ -n "$TS" ]; then hi "secret-shaped files are TRACKED (rotate first, then clean history):"; echo "$TS" | san | sed 's/^/     /'; else grn "ok · none tracked"; fi
 HS="$(git log --all --pretty=format: --name-only --diff-filter=A 2>/dev/null | grep -E '(^|/)(\.env($|\.)|.*\.pem$|.*\.key$|id_rsa|id_ed25519)' | grep -viE 'example|sample|template' | sort -u | head -5)"
-if [ -n "$HS" ]; then hi "secret-shaped files exist in HISTORY (present in every clone):"; echo "$HS" | sed 's/^/     /'; ylw "     Order: 1 rotate  2 check provider logs  3 purge history  4 enable scanning + push protection"; else grn "ok · none ever added"; fi
+if [ -n "$HS" ]; then hi "secret-shaped files exist in HISTORY (present in every clone):"; echo "$HS" | san | sed 's/^/     /'; ylw "     Order: 1 rotate  2 check provider logs  3 purge history  4 enable scanning + push protection"; else grn "ok · none ever added"; fi
 [ -f .gitignore ] || ylw "!  no .gitignore"
 if [ -f .gitignore ] && ! grep -qE '^\.env' .gitignore 2>/dev/null; then ylw "!  .gitignore does not cover .env"; fi
 
 sec "3 · LARGE FILES"
-BIG="$(git ls-files -z 2>/dev/null | xargs -0 -I{} sh -c 'f="{}"; [ -f "$f" ] && s=$(wc -c < "$f" | tr -d " ") && [ "$s" -gt 5242880 ] && echo "$s $f"' 2>/dev/null | sort -rn | head -5)"
-if [ -n "$BIG" ]; then ylw "!  tracked files over 5 MB (consider Git LFS or external storage):"; echo "$BIG" | awk '{printf "     %.1f MB  %s\n", $1/1048576, $2}'; else grn "ok · no tracked file over 5 MB"; fi
+# Sizes come from git itself (no shell is started per file): file names are untrusted input,
+# so they are never interpolated into shell code.
+BIG="$(git ls-tree -r -l HEAD 2>/dev/null | awk -F'\t' '{ split($1, m, " "); if (m[4]+0 > 5242880) printf "%s\t%s\n", m[4], $2 }' | sort -rn | head -5)"
+if [ -n "$BIG" ]; then ylw "!  tracked files over 5 MB (consider Git LFS or external storage):"; echo "$BIG" | san | awk -F'\t' '{printf "     %.1f MB  %s\n", $1/1048576, $2}'; else grn "ok · no tracked file over 5 MB"; fi
 BH="$(git rev-list --objects --all 2>/dev/null | git cat-file --batch-check='%(objecttype) %(objectsize) %(rest)' 2>/dev/null | awk '$1=="blob" && $2>10485760 {printf "     %.1f MB  %s\n", $2/1048576, $3}' | sort -rn | head -5)"
 [ -n "$BH" ] && { ylw "!  blobs over 10 MB in history (clone size):"; echo "$BH"; } || grn "ok · no history blob over 10 MB"
 
 sec "4 · EXECUTABLE BITS AND LINE ENDINGS"
 NX="$(git ls-files -s '*.sh' 2>/dev/null | awk '$1!="100755"{print $4}' | head -5)"
-if [ -n "$NX" ]; then ylw "!  shell scripts tracked without the executable bit (CI on Linux will fail):"; echo "$NX" | sed 's/^/     /'; echo "     fix: git update-index --add --chmod=+x <file>"; else grn "ok · tracked .sh files are executable (or none)"; fi
+if [ -n "$NX" ]; then ylw "!  shell scripts tracked without the executable bit (CI on Linux will fail):"; echo "$NX" | san | sed 's/^/     /'; echo "     fix: git update-index --add --chmod=+x <file>"; else grn "ok · tracked .sh files are executable (or none)"; fi
 [ -f .gitattributes ] && grn "ok · .gitattributes present" || ylw "!  no .gitattributes (line endings depend on each contributor's settings)"
 CR="$(git ls-files --eol 2>/dev/null | awk '$1 ~ /crlf/ && $2 ~ /lf|crlf/ {n++} END{print n+0}')"
 [ "$CR" -gt 0 ] && dim "  $CR file(s) with CRLF in the index/working tree (review with: git ls-files --eol)"
 
 sec "5 · BRANCHES AND TAGS"
 MERGED="$(git branch --merged "$DEFAULT" --format='%(refname:short)' 2>/dev/null | grep -vxE "$DEFAULT|$BRANCH|main|master|develop" | head -10)"
-[ -n "$MERGED" ] && { ylw "!  local branches already merged into $DEFAULT (safe to delete):"; echo "$MERGED" | sed 's/^/     /'; } || grn "ok · no merged local branches lingering"
+[ -n "$MERGED" ] && { ylw "!  local branches already merged into $DEFAULT (safe to delete):"; echo "$MERGED" | san | sed 's/^/     /'; } || grn "ok · no merged local branches lingering"
 STALE="$(git for-each-ref --sort=committerdate refs/heads --format='%(committerdate:short) %(refname:short)' 2>/dev/null | awk -v d="$(date -d '90 days ago' +%F 2>/dev/null || date -v-90d +%F 2>/dev/null)" 'd!="" && $1<d {print "     "$0}' | head -5)"
 [ -n "$STALE" ] && { ylw "!  local branches untouched for 90+ days:"; echo "$STALE"; }
 TAG="$(git describe --tags --abbrev=0 2>/dev/null || true)"
@@ -107,10 +110,10 @@ sec "7 · GITHUB ACTIONS HYGIENE (static read of workflow files)"
 if ls .github/workflows/*.y*ml >/dev/null 2>&1; then
   for f in .github/workflows/*.y*ml; do
     grep -qE '^permissions:' "$f" || ylw "!  $f has no top-level 'permissions:' (token defaults may be broader than needed)"
-    UNPIN="$(grep -E '^\s*-?\s*uses:\s*[^./][^@]*@' "$f" | grep -vE '@[0-9a-f]{40}(\s|$)' | grep -vE 'uses:\s*\./' | head -3)"
-    [ -n "$UNPIN" ] && { ylw "!  $f: actions not pinned to a full commit SHA:"; echo "$UNPIN" | sed 's/^/     /'; }
+    UNPIN="$(grep -E '^[[:space:]]*-?[[:space:]]*uses:[[:space:]]*[^./][^@]*@' "$f" | grep -vE '@[0-9a-f]{40}([[:space:]]|$)' | grep -vE 'uses:[[:space:]]*\./' | head -3)"
+    [ -n "$UNPIN" ] && { ylw "!  $f: actions not pinned to a full commit SHA:"; echo "$UNPIN" | san | sed 's/^/     /'; }
     grep -qE 'pull_request_target' "$f" && ylw "!  $f uses pull_request_target — never check out/execute fork code with it"
-    grep -nE '\$\{\{\s*github\.(event\.(issue|pull_request|comment|head_commit)|head_ref)[^}]*\}\}' "$f" | grep -E 'run:|\|' >/dev/null 2>&1 && dim "  $f interpolates untrusted event data — pass it via env, not inside run:"
+    grep -nE '\$\{\{[[:space:]]*github\.(event\.(issue|pull_request|comment|head_commit)|head_ref)[^}]*\}\}' "$f" | grep -E 'run:|\|' >/dev/null 2>&1 && dim "  $f interpolates untrusted event data — pass it via env, not inside run:"
     grep -qE 'timeout-minutes' "$f" || dim "  $f: no timeout-minutes on jobs"
   done
 else

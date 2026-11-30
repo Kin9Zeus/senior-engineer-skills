@@ -27,15 +27,18 @@ red() { printf '\033[31m%s\033[0m\n' "$*"; }
 ylw() { printf '\033[33m%s\033[0m\n' "$*"; }
 grn() { printf '\033[32m%s\033[0m\n' "$*"; }
 sec() { printf '\n\033[1m%s\033[0m\n\033[2m%s\033[0m\n' "$1" "────────────────────────────────────────────"; }
+san() { LC_ALL=C tr -d '\000-\010\013-\037\177'; }   # strip terminal control characters from untrusted text
 
 printf '\033[1m Devleck · Rotation Inventory (names only) \033[0m\n %s\n' "$(pwd)"
 
 # ── 1. Names DEFINED in env-style files (left side of KEY=value; value dropped) ─
 find . -type f \( -name '.env' -o -name '.env.*' -o -name '*.env' -o -name 'docker-compose*.yml' -o -name 'docker-compose*.yaml' -o -name 'railway.json' -o -name 'railway.toml' -o -name 'app.json' -o -name 'fly.toml' -o -name 'render.yaml' -o -name 'vercel.json' \) \
-  2>/dev/null | grep -Ev "$EXD" | while read -r f; do
-    grep -oE '^[[:space:]]*(export[[:space:]]+)?[A-Z][A-Z0-9_]{2,}[[:space:]]*[=:]' "$f" 2>/dev/null \
+  2>/dev/null | grep -Ev "$EXD" | while IFS= read -r f; do
+    # File names are untrusted input: never interpolate them into sed code (a name containing
+    # "|" would inject sed flags). printf keeps them as data.
+    grep -oE '^[[:space:]]*(export[[:space:]]+)?[A-Z][A-Z0-9_]{2,}[[:space:]]*[=:]' -- "$f" 2>/dev/null \
       | sed -E 's/^[[:space:]]*(export[[:space:]]+)?//; s/[[:space:]]*[=:]$//' \
-      | sed "s|\$|\t$f|"
+      | while IFS= read -r n; do printf '%s\t%s\n' "$n" "$f"; done
   done >> "$TMP"
 
 # ── 2. Names READ by code ─────────────────────────────────────────────────────
@@ -66,7 +69,7 @@ HI=$(awk -F'\t' '{print $1}' "$TMP" | sort -u | grep -E "$SENS" || true)
 if [ -n "$HI" ]; then
   echo "$HI" | while read -r n; do
     where=$(grep -E "^$n	" "$TMP" | cut -f2 | sort -u | head -3 | tr '\n' ' ')
-    printf '  %-34s %s\n' "$n" "$where"
+    printf '  %-34s %s\n' "$n" "$where" | san
   done
 else
   grn "none matched the sensitive-name pattern"

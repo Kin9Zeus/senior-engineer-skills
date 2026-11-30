@@ -88,6 +88,12 @@ the most valuable paragraph in a skill.
 - Both `.sh` (POSIX, clean under `bash -n`) and `.ps1` (PowerShell 5.1+, clean
   under the language parser).
 - No dependencies beyond `curl`, `grep`, `git` and the shell.
+- **File names are untrusted input.** The scripts run on repositories you did not write. Never
+  interpolate a file name (or any repository content) into `sh -c`, `eval`, `xargs ... sh -c`
+  or a `sed`/`awk` program: pass it as data (`printf`, `awk -v`, `-- "$f"`), read lists with
+  `IFS= read -r` or NUL delimiters, and strip control characters before printing. The CI step
+  "Scripts treat file names as data" enforces this. Use POSIX classes (`[[:space:]]`), not `\s`,
+  so the scripts work with BSD `grep` on macOS.
 - **Mark every new `.sh` executable in git** — Git on Windows does not do it, and
   CI fails the build: `git update-index --add --chmod=+x <path>.sh` before
   committing, then check with `git ls-files -s '*.sh'` (all must be `100755`).

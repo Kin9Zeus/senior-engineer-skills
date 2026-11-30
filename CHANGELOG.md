@@ -21,6 +21,29 @@ Guided project delivery. A new-project path that takes anyone — beginner or ex
 to launch in gated phases, with a coverage matrix so that no area is silently skipped. It
 records that every area was *considered*; it does not promise defect-free software.
 
+### Security
+
+Found while reviewing this release: three scripts treated **file names as code**. The scripts
+are meant to be run on repositories you did not write, so a hostile file name was an attack
+vector.
+
+- `git-hygiene.sh` (new in this release): a tracked file name such as `$(touch PWNED)x` ran
+  as a shell command during the large-file check.
+- `php-check.sh` and `rotation-inventory.sh` (shipped in 1.1.0 and 1.1.1): a file name
+  containing `|` injected `sed` flags, allowing an arbitrary file write in the current
+  directory.
+
+All three now treat file names as data (`git ls-tree` for sizes; `printf` instead of
+interpolating into `sed`), print them with terminal control characters stripped, and use
+POSIX `[[:space:]]` instead of `\s`. A new CI step (`Scripts treat file names as data`) runs
+every script against hostile names and fails the build if anything is created. **If you
+installed 1.1.0 or 1.1.1, update, and avoid running `php-check.sh` or
+`rotation-inventory.sh` on untrusted repositories until you have.**
+
+`coverage-scan` no longer mistakes the suite's own installed files (`.claude/`, `.cursor/`,
+`.codex/`, `.gemini/`, `.agents/`) for project evidence, and the PowerShell version no longer
+walks `node_modules`.
+
 ### Skills (+6 → 26)
 
 | Skill | Covers |
