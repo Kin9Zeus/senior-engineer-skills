@@ -23,9 +23,10 @@ red() { printf '\033[31m%s\033[0m' "$*"; }
 ylw() { printf '\033[33m%s\033[0m' "$*"; }
 grn() { printf '\033[32m%s\033[0m' "$*"; }
 dim() { printf '\033[2m%s\033[0m' "$*"; }
+san() { LC_ALL=C tr -d '\000-\010\013-\037\177'; }   # strip terminal control characters from untrusted text
 sec() { printf '\n\033[1m%s\033[0m\n\033[2m%s\033[0m\n' "$1" "────────────────────────────────────────────"; }
 
-PRUNE=( \( -name node_modules -o -name .git -o -name vendor -o -name dist -o -name build -o -name .next -o -name target -o -name __pycache__ -o -name .venv -o -name venv -o -name coverage \) -prune -o )
+PRUNE=( \( -name node_modules -o -name .git -o -name vendor -o -name dist -o -name build -o -name .next -o -name target -o -name __pycache__ -o -name .venv -o -name venv -o -name coverage -o -name .claude -o -name .cursor -o -name .codex -o -name .gemini -o -name .agents \) -prune -o )
 
 # fname <pattern>...  -> first file or directory whose name matches any pattern
 fname() {
@@ -41,6 +42,7 @@ _gr() {
   grep -rEil "$1" . \
     --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=vendor --exclude-dir=dist \
     --exclude-dir=build --exclude-dir=.next --exclude-dir=target --exclude-dir=.venv --exclude-dir=venv \
+    --exclude-dir=.claude --exclude-dir=.cursor --exclude-dir=.codex --exclude-dir=.gemini --exclude-dir=.agents \
     --include='*.js' --include='*.ts' --include='*.tsx' --include='*.jsx' --include='*.mjs' --include='*.py' \
     --include='*.php' --include='*.rb' --include='*.go' --include='*.java' --include='*.cs' --include='*.rs' \
     --include='*.json' --include='*.toml' --include='*.yml' --include='*.yaml' ${extra[@]+"${extra[@]}"} 2>/dev/null | head -1
@@ -58,6 +60,7 @@ gdep() {
 # row <ID> <label> <evidence> <required:0|1>
 row() {
   local id="$1" label="$2" ev="$3" req="${4:-0}"
+  ev="$(printf '%s' "$ev" | san)"
   if [ -n "$ev" ]; then
     FOUND=$((FOUND+1)); printf '  %s %-4s %-44s %s\n' "$(grn ok)" "$id" "$label" "$(dim "$ev")"
   elif [ "$req" -eq 1 ]; then
@@ -104,7 +107,7 @@ sec "E3–E5 · BACKEND, DATA, API"
 row E4 "database migrations"            "$(fname migrations migrate alembic prisma drizzle flyway liquibase db/migrate)"
 row E5 "API contract (OpenAPI / GraphQL)" "$(fname 'openapi*' 'swagger*' '*.graphql' 'schema.graphql' 'asyncapi*')"
 row E3 "input validation library"       "$(gr 'zod|joi|yup|pydantic|class-validator|ajv|valibot|marshmallow|FormRequest|Symfony.Component.Validator')"
-row E3 "background jobs / queue"        "$(gr 'bullmq|bull|celery|sidekiq|resque|rq\b|laravel.queue|hangfire|agenda|pg-boss|sqs|rabbitmq')"
+row E3 "background jobs / queue"        "$(gr 'bullmq|bull|celery|sidekiq|resque|laravel.queue|hangfire|agenda|pg-boss|sqs|rabbitmq')"
 
 sec "D2–D6 · DELIVERY & OPERATIONS"
 row D2 "container / deploy config"      "$(fname Dockerfile 'docker-compose*' 'railway.json' 'railway.toml' 'fly.toml' 'vercel.json' 'render.yaml' 'netlify.toml' 'Procfile' 'app.yaml' '*.tf' 'serverless.yml' 'cdk.json')"

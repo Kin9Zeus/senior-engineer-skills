@@ -25,10 +25,29 @@ if (-not (Test-Path -LiteralPath $Path -PathType Container)) {
 Set-Location -LiteralPath $Path
 
 $script:Missing = 0; $script:Found = 0; $script:Info = 0
-$Excl = '[\\/](node_modules|\.git|vendor|dist|build|\.next|target|__pycache__|\.venv|venv|coverage)([\\/]|$)'
+# Folders never searched: dependencies, build output, and the suite's OWN installation folders
+# (a project that ran the installer with -Project has .claude\skills\... full of Markdown that would
+# otherwise be mistaken for the project's own evidence).
+$SkipDirs = @('node_modules', '.git', 'vendor', 'dist', 'build', '.next', 'target', '__pycache__', '.venv', 'venv', 'coverage', '.claude', '.cursor', '.codex', '.gemini', '.agents')
 
-# Index every file and directory once (depth-limited), without descending into excluded folders
-$all = Get-ChildItem -Recurse -Force -Depth 5 | Where-Object { $_.FullName -notmatch $Excl }
+# Depth-limited walk that never DESCENDS into skipped folders (so node_modules is not traversed).
+function Get-ProjectItems([string]$Root, [int]$MaxDepth) {
+    $stack = New-Object System.Collections.Generic.Stack[object]
+    $stack.Push(@($Root, 0))
+    while ($stack.Count -gt 0) {
+        $cur = $stack.Pop(); $dir = $cur[0]; $depth = $cur[1]
+        foreach ($item in (Get-ChildItem -LiteralPath $dir -Force -ErrorAction SilentlyContinue)) {
+            if ($item.PSIsContainer) {
+                if ($SkipDirs -contains $item.Name) { continue }
+                $item
+                if ($depth -lt $MaxDepth) { $stack.Push(@($item.FullName, ($depth + 1))) }
+            } else { $item }
+        }
+    }
+}
+
+# Index every file and directory once.
+$all = @(Get-ProjectItems (Get-Location).Path 5)
 $codeExt = '\.(js|ts|tsx|jsx|mjs|py|php|rb|go|java|cs|rs|json|toml|ya?ml)$'
 $proseExt = '\.(html|md|txt|xml|mdx)$'
 $codeFiles = $all | Where-Object { -not $_.PSIsContainer -and $_.Name -match $codeExt }
@@ -56,6 +75,7 @@ function GDep([string]$re) {
 }
 
 function Row([string]$id, [string]$label, [string]$ev, [int]$req = 0) {
+    $ev = $ev -replace '[\x00-\x08\x0B-\x1F\x7F]', ''   # file names are untrusted: no terminal control characters
     if ($ev) { $script:Found++; Write-Host ("  ok   {0,-4} {1,-44} " -f $id, $label) -NoNewline -ForegroundColor Green; Write-Host $ev -ForegroundColor DarkGray }
     elseif ($req -eq 1) { $script:Missing++; Write-Host ("  MISS {0,-4} {1}" -f $id, $label) -ForegroundColor Red }
     else { $script:Info++; Write-Host ("  ?    {0,-4} {1} - not found (decide: done, N/A, or deferred)" -f $id, $label) -ForegroundColor Yellow }
